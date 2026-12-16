@@ -31,12 +31,12 @@ final class Forms extends Resource
 
     public function design(array $body, #[\SensitiveParameter] ?string $apiKey = null): array
     {
-        return $this->call(ApiPaths::FORMS_DESIGN, 'POST', body: $body, apiKey: $apiKey);
+        return $this->call(ApiPaths::FORMS_DESIGN, 'POST', body: $body, timeout: $this->turnTimeout(), apiKey: $apiKey);
     }
 
     public function redesign(string $id, array $body, #[\SensitiveParameter] ?string $apiKey = null): array
     {
-        return $this->call($this->fill(ApiPaths::FORM_REDESIGN, id: $id), 'POST', body: $body, apiKey: $apiKey);
+        return $this->call($this->fill(ApiPaths::FORM_REDESIGN, id: $id), 'POST', body: $body, timeout: $this->turnTimeout(), apiKey: $apiKey);
     }
 
     public function listStarters(#[\SensitiveParameter] ?string $apiKey = null): array

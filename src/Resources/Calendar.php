@@ -309,6 +309,7 @@ final class Calendar extends Resource
             query: $this->query(filename: $filename, calendarId: $calendarId),
             raw: $data,
             contentType: Protocol::CONTENT_TYPES['CALENDAR'],
+            timeout: $this->uploadTimeout(),
             apiKey: $apiKey,
         );
     }

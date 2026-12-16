@@ -69,7 +69,7 @@ final class Files extends Resource
 
     public function download(string $id, #[\SensitiveParameter] ?string $apiKey = null): string
     {
-        return $this->bytes($this->fill(ApiPaths::FILE_CONTENT, id: $id), $apiKey);
+        return $this->bytes($this->fill(ApiPaths::FILE_CONTENT, id: $id), $apiKey, $this->uploadTimeout());
     }
 
     public function listLinks(string $id, ?int $limit = null, ?string $cursor = null, #[\SensitiveParameter] ?string $apiKey = null): Page

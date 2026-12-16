@@ -16,19 +16,18 @@ final class ApiPaths
     public const ACCOUNT_INVITATION_DECLINE = '/account/invitations/:invitationId/decline';
     public const ACCOUNT_NOTIFICATIONS = '/account/notifications';
     public const ACCOUNT_NOTIFICATION_EMAIL = '/account/notifications/email/:category';
-    public const ACCOUNT_NOTIFICATION_PUSH = '/account/notifications/push/:workspaceId';
     public const ACCOUNT_OWNERSHIP_OFFERS = '/account/ownership-offers';
     public const ACCOUNT_OWNERSHIP_OFFER_ACCEPT = '/account/ownership-offers/:workspaceId/accept';
     public const ACCOUNT_OWNERSHIP_OFFER_DECLINE = '/account/ownership-offers/:workspaceId/decline';
     public const ACCOUNT_PASSKEY = '/account/passkeys/:passkeyId';
     public const ACCOUNT_PASSKEYS = '/account/passkeys';
     public const ACCOUNT_PHOTO = '/account/photo';
-    public const ACCOUNT_PUSH_DEVICE = '/account/push-devices/:deviceId';
-    public const ACCOUNT_PUSH_DEVICES = '/account/push-devices';
-    public const ACCOUNT_PUSH_DEVICES_TEST = '/account/push-devices/test';
     public const ACCOUNT_SECURITY_EVENTS = '/account/security-events';
     public const ACCOUNT_SESSION = '/account/sessions/:sessionId';
     public const ACCOUNT_SESSIONS = '/account/sessions';
+    public const ACCOUNT_SIGN_IN_METHOD = '/account/sign-in-methods/:provider';
+    public const ACCOUNT_SIGN_IN_METHODS = '/account/sign-in-methods';
+    public const ACCOUNT_SIGN_IN_METHOD_CONNECT = '/account/sign-in-methods/:provider/connect';
     public const ACCOUNT_USERNAME = '/account/username';
     public const ACCOUNT_USERNAME_AVAILABILITY = '/account/username/availability';
     public const ADDRESSES = '/addresses';
@@ -177,6 +176,8 @@ final class ApiPaths
     public const DIRECTORY_SYNC_PEOPLE = '/directory-sync/people';
     public const DNS_CONNECTION = '/dns-connections/:id';
     public const DNS_CONNECTIONS = '/dns-connections';
+    public const DNS_CONNECTION_CLAIM = '/dns-connections/claim';
+    public const DNS_RETURN_ORIGINS = '/dns-connections/return-origins';
     public const DOMAIN = '/domains/:id';
     public const DOMAINS = '/domains';
     public const DOMAIN_ADDRESS = '/domains/:id/addresses/:addressId';
@@ -214,6 +215,7 @@ final class ApiPaths
     public const EMAILS_EVENTS = '/emails/events';
     public const EMAILS_RAW = '/emails/raw';
     public const EMAILS_REWRITE = '/emails/rewrite';
+    public const EMAILS_SCAN = '/emails/scan';
     public const EMAILS_SUBJECT = '/emails/subject';
     public const EMAILS_TRANSLATE = '/emails/translate';
     public const EMAIL_CANCEL = '/emails/:id/cancel';
@@ -298,6 +300,7 @@ final class ApiPaths
     public const LABEL_COLORS = '/labels/colors';
     public const LABEL_TEST = '/labels/:id/test';
     public const LANGUAGES = '/languages';
+    public const LIMITS = '/limits';
     public const LIVE_EVENTS = '/live-events';
     public const MAILBOX_EXPORT = '/exports/:id';
     public const MAILBOX_EXPORTS = '/exports';
@@ -319,6 +322,8 @@ final class ApiPaths
     public const NOTIFICATIONS_UNREAD_COUNT = '/notifications/unread-count';
     public const OUT_OF_OFFICE = '/out-of-office';
     public const PING = '/ping';
+    public const PROFILE = '/profiles/:id';
+    public const PROFILES = '/profiles';
     public const PROVIDER_IMPORT = '/provider-imports/:id';
     public const PROVIDER_IMPORTS = '/provider-imports';
     public const PROVIDER_IMPORTS_INSPECT = '/provider-imports/inspect';

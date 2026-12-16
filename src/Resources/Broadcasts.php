@@ -62,12 +62,18 @@ final class Broadcasts extends Resource
         string|\DateTimeInterface|null $since = null,
         #[\SensitiveParameter]
         ?string $apiKey = null,
+        string|\DateTimeInterface|null $until = null,
     ): array {
-        return $this->call(
-            $this->fill(ApiPaths::BROADCAST_STATS, id: $id),
-            query: $this->query(grain: $grain, offsetMinutes: $offsetMinutes, days: $days, minutes: $minutes, since: $this->instant($since)),
-            apiKey: $apiKey,
+        $query = $this->query(
+            grain: $grain,
+            offsetMinutes: $offsetMinutes,
+            days: $days,
+            minutes: $minutes,
+            since: $this->instant($since),
+            until: $this->instant($until),
         );
+
+        return $this->call($this->fill(ApiPaths::BROADCAST_STATS, id: $id), query: $query, apiKey: $apiKey);
     }
 
     public function analytics(
@@ -79,6 +85,7 @@ final class Broadcasts extends Resource
         ?int $offsetMinutes = null,
         #[\SensitiveParameter]
         ?string $apiKey = null,
+        string|\DateTimeInterface|null $until = null,
     ): array {
         $query = $this->query(
             broadcastIds: $this->joined($broadcastIds),
@@ -87,6 +94,7 @@ final class Broadcasts extends Resource
             grain: $grain,
             offsetMinutes: $offsetMinutes,
             since: $this->instant($since),
+            until: $this->instant($until),
         );
 
         return $this->call(ApiPaths::BROADCASTS_ANALYTICS, query: $query, apiKey: $apiKey);

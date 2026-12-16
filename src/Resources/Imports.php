@@ -68,7 +68,7 @@ final class Imports extends Resource
 
     public function uploadChunk(string $id, int $file, int $chunk, mixed $data, #[\SensitiveParameter] ?string $apiKey = null): array
     {
-        return $this->call($this->fill(ApiPaths::IMPORT_FILE_CHUNK, id: $id, file: $file, chunk: $chunk), 'PUT', raw: $data, repeatable: true, apiKey: $apiKey);
+        return $this->call($this->fill(ApiPaths::IMPORT_FILE_CHUNK, id: $id, file: $file, chunk: $chunk), 'PUT', raw: $data, repeatable: true, timeout: $this->uploadTimeout(), apiKey: $apiKey);
     }
 
     public function start(string $id, #[\SensitiveParameter] ?string $apiKey = null): array

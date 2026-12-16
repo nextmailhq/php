@@ -96,7 +96,7 @@ foreach ($client->threads->iterate(folder: 'inbox', query: 'invoice') as $thread
 
 A row of a thread list carries the thread's id, and `threads->get` returns the thread with its messages.
 
-Every paginated resource has `list` for one page (`Nextmail\Result\Page` with `items`, `hasMore` and `nextCursor`, which `foreach` walks), `listAll` for every page at once as an array, and `iterate`, which returns a Generator that fetches the next page only when it gets there, so a `break` stops early. `addresses->listAll` is the exception and returns the whole address book.
+Every paginated resource has `list` for one page (`Nextmail\Result\Page` with `items`, `hasMore` and `nextCursor`, which `foreach` walks), `listAll` for every page at once as an array, and `iterate`, which returns a Generator that fetches the next page only when it gets there, so a `break` stops early. `addresses->listAll` is the exception and returns the whole address book. `suppressions->listUnsubscribes` has no `listAll` or `iterate`: pass a page's `nextCursor` as `cursor:` to get the next.
 
 ### Errors
 ```php
@@ -151,7 +151,7 @@ $inbox = $tempMail->create(['ttlMinutes' => 60]);
 $page = $tempMail->listMessages($inbox['id'], inboxToken: $inbox['token']);
 ```
 
-`create` needs no credential and is the only call that returns the inbox token, so keep it.
+`create` needs no credential and returns the inbox token, so keep it. `extend` returns a new token with the later expiry: use that one from then on.
 
 ### Signing a person up
 ```php
@@ -220,7 +220,7 @@ $client = new Nextmail(
 
 Anything you leave out is read from the environment: `NEXTMAIL_API_KEY`, then `NEXTMAIL_ACCESS_TOKEN`, and `NEXTMAIL_BASE_URL`, where a bare host such as `localhost:2222` gets its scheme added. `Nextmail::createClient(...)` and `Nextmail::init(...)` take the same named arguments.
 
-Use an `https:` origin: the client refuses to send an API key, an access token or an inbox token over plain `http:` unless the server is on this machine, at `localhost`, a `127.x.x.x` address or `::1`. A base URL on `0.0.0.0` is refused when the client is built, since that is the address a server listens on: use `127.0.0.1` with the same port. `timeout:` is in seconds and bounds a whole attempt, 0 turns it off, and uploads wait at least ten minutes. Reads, sends and every write that is safe to repeat are retried on 408, 500, 502, 503 and 504 with backoff, and on a 429 only when it carries a `Retry-After` of a minute or less. Any other write is never retried. Every method takes `apiKey:` to act with another key for one call, so one process can serve several workspaces with one client, and the `tempMail` methods take `inboxToken:` instead. cURL honours `HTTPS_PROXY` and `NO_PROXY`.
+Use an `https:` origin: the client refuses to send an API key, an access token or an inbox token over plain `http:` unless the server is on this machine, at `localhost`, a `127.x.x.x` address or `::1`. A base URL on `0.0.0.0` is refused when the client is built, since that is the address a server listens on: use `127.0.0.1` with the same port. `timeout:` is in seconds and bounds a whole attempt, 0 turns it off, uploads wait at least ten minutes, and `chats->sendMessage()`, `approveToolCall()`, `denyToolCall()` and the `design()` and `redesign()` methods of `templates` and `forms` wait at least five, since they return only once the model has answered. Reads, sends and every write that is safe to repeat are retried on 408, 500, 502, 503 and 504 with backoff, and on a 429 only when it carries a `Retry-After` of a minute or less. Any other write is never retried. Every method takes `apiKey:` to act with another key for one call, so one process can serve several workspaces with one client, and the `tempMail` methods take `inboxToken:` instead. cURL honours `HTTPS_PROXY` and `NO_PROXY`.
 
 An endpoint no method wraps yet is one `$client->raw->request()` away, with the client's credential, base URL, timeout and retry policy applied:
 

@@ -21,8 +21,10 @@ final class Tracking extends Resource
         ?string $cursor = null,
         #[\SensitiveParameter]
         ?string $apiKey = null,
+        string|\DateTimeInterface|null $since = null,
+        string|\DateTimeInterface|null $until = null,
     ): Page {
-        return $this->fetchPage(ApiPaths::TRACKING, $this->listQuery($opened, $clicked, $days, $minutes, $grain, $offsetMinutes, $address), limit: $limit, cursor: $cursor, apiKey: $apiKey);
+        return $this->fetchPage(ApiPaths::TRACKING, $this->listQuery($opened, $clicked, $days, $minutes, $since, $until, $grain, $offsetMinutes, $address), limit: $limit, cursor: $cursor, apiKey: $apiKey);
     }
 
     public function listAll(
@@ -37,8 +39,10 @@ final class Tracking extends Resource
         ?string $cursor = null,
         #[\SensitiveParameter]
         ?string $apiKey = null,
+        string|\DateTimeInterface|null $since = null,
+        string|\DateTimeInterface|null $until = null,
     ): array {
-        return $this->collectAll(ApiPaths::TRACKING, $this->listQuery($opened, $clicked, $days, $minutes, $grain, $offsetMinutes, $address), limit: $limit, cursor: $cursor, apiKey: $apiKey);
+        return $this->collectAll(ApiPaths::TRACKING, $this->listQuery($opened, $clicked, $days, $minutes, $since, $until, $grain, $offsetMinutes, $address), limit: $limit, cursor: $cursor, apiKey: $apiKey);
     }
 
     public function iterate(
@@ -53,8 +57,10 @@ final class Tracking extends Resource
         ?string $cursor = null,
         #[\SensitiveParameter]
         ?string $apiKey = null,
+        string|\DateTimeInterface|null $since = null,
+        string|\DateTimeInterface|null $until = null,
     ): \Generator {
-        return $this->iteratePages(ApiPaths::TRACKING, $this->listQuery($opened, $clicked, $days, $minutes, $grain, $offsetMinutes, $address), limit: $limit, cursor: $cursor, apiKey: $apiKey);
+        return $this->iteratePages(ApiPaths::TRACKING, $this->listQuery($opened, $clicked, $days, $minutes, $since, $until, $grain, $offsetMinutes, $address), limit: $limit, cursor: $cursor, apiKey: $apiKey);
     }
 
     public function getStats(
@@ -65,8 +71,20 @@ final class Tracking extends Resource
         ?string $address = null,
         #[\SensitiveParameter]
         ?string $apiKey = null,
+        string|\DateTimeInterface|null $since = null,
+        string|\DateTimeInterface|null $until = null,
     ): array {
-        return $this->call(ApiPaths::TRACKING_STATS, query: $this->query(days: $days, minutes: $minutes, grain: $grain, offsetMinutes: $offsetMinutes, address: $address), apiKey: $apiKey);
+        $query = $this->query(
+            days: $days,
+            minutes: $minutes,
+            since: $this->instant($since),
+            until: $this->instant($until),
+            grain: $grain,
+            offsetMinutes: $offsetMinutes,
+            address: $address,
+        );
+
+        return $this->call(ApiPaths::TRACKING_STATS, query: $query, apiKey: $apiKey);
     }
 
     public function get(string $id, #[\SensitiveParameter] ?string $apiKey = null): array
@@ -104,13 +122,24 @@ final class Tracking extends Resource
         return $this->iteratePages($this->fill(ApiPaths::TRACKED_CLICKS, id: $id), $this->hitQuery($includeMachine, $address), limit: $limit, cursor: $cursor, apiKey: $apiKey);
     }
 
-    private function listQuery(?bool $opened, ?bool $clicked, ?int $days, ?int $minutes, ?string $grain, ?int $offsetMinutes, ?string $address): array
-    {
+    private function listQuery(
+        ?bool $opened,
+        ?bool $clicked,
+        ?int $days,
+        ?int $minutes,
+        string|\DateTimeInterface|null $since,
+        string|\DateTimeInterface|null $until,
+        ?string $grain,
+        ?int $offsetMinutes,
+        ?string $address,
+    ): array {
         return $this->query(
             opened: $this->flag($opened),
             clicked: $this->flag($clicked),
             days: $days,
             minutes: $minutes,
+            since: $this->instant($since),
+            until: $this->instant($until),
             grain: $grain,
             offsetMinutes: $offsetMinutes,
             address: $address,

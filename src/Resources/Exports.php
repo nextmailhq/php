@@ -30,6 +30,6 @@ final class Exports extends Resource
 
     public function download(string $id, #[\SensitiveParameter] ?string $apiKey = null): string
     {
-        return $this->bytes($this->fill(ApiPaths::MAILBOX_EXPORT_CONTENT, id: $id), $apiKey);
+        return $this->bytes($this->fill(ApiPaths::MAILBOX_EXPORT_CONTENT, id: $id), $apiKey, $this->uploadTimeout());
     }
 }

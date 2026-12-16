@@ -15,6 +15,8 @@ final class SecurityEventKinds
     public const TWO_FACTOR_DISABLED = 'two-factor-disabled';
     public const PASSKEY_ADDED = 'passkey-added';
     public const PASSKEY_REMOVED = 'passkey-removed';
+    public const SOCIAL_CONNECTED = 'social-connected';
+    public const SOCIAL_DISCONNECTED = 'social-disconnected';
     public const MEMBER_ADDED = 'member-added';
     public const MEMBER_REMOVED = 'member-removed';
     public const MEMBER_ROLE_CHANGED = 'member-role-changed';
@@ -54,6 +56,8 @@ final class SecurityEventKinds
             self::TWO_FACTOR_DISABLED,
             self::PASSKEY_ADDED,
             self::PASSKEY_REMOVED,
+            self::SOCIAL_CONNECTED,
+            self::SOCIAL_DISCONNECTED,
             self::MEMBER_ADDED,
             self::MEMBER_REMOVED,
             self::MEMBER_ROLE_CHANGED,

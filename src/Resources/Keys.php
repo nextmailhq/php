@@ -9,49 +9,57 @@ use Nextmail\Result\Page;
 
 final class Keys extends Resource
 {
-    public function list(?string $q = null, ?int $limit = null, ?string $cursor = null, #[\SensitiveParameter] ?string $apiKey = null): Page
+    public function list(?string $q = null, ?int $limit = null, ?string $cursor = null, #[\SensitiveParameter] ?string $apiKey = null, ?string $workspaceId = null): Page
     {
-        return $this->fetchPage(ApiPaths::KEYS, $this->query(q: $q), limit: $limit, cursor: $cursor, apiKey: $apiKey);
+        return $this->fetchPage(ApiPaths::KEYS, $this->query(q: $q, workspaceId: $workspaceId), limit: $limit, cursor: $cursor, apiKey: $apiKey);
     }
 
-    public function listAll(?string $q = null, ?int $limit = null, ?string $cursor = null, #[\SensitiveParameter] ?string $apiKey = null): array
+    public function listAll(?string $q = null, ?int $limit = null, ?string $cursor = null, #[\SensitiveParameter] ?string $apiKey = null, ?string $workspaceId = null): array
     {
-        return $this->collectAll(ApiPaths::KEYS, $this->query(q: $q), limit: $limit, cursor: $cursor, apiKey: $apiKey);
+        return $this->collectAll(ApiPaths::KEYS, $this->query(q: $q, workspaceId: $workspaceId), limit: $limit, cursor: $cursor, apiKey: $apiKey);
     }
 
-    public function iterate(?string $q = null, ?int $limit = null, ?string $cursor = null, #[\SensitiveParameter] ?string $apiKey = null): \Generator
+    public function iterate(?string $q = null, ?int $limit = null, ?string $cursor = null, #[\SensitiveParameter] ?string $apiKey = null, ?string $workspaceId = null): \Generator
     {
-        return $this->iteratePages(ApiPaths::KEYS, $this->query(q: $q), limit: $limit, cursor: $cursor, apiKey: $apiKey);
+        return $this->iteratePages(ApiPaths::KEYS, $this->query(q: $q, workspaceId: $workspaceId), limit: $limit, cursor: $cursor, apiKey: $apiKey);
     }
 
-    public function get(string $id, #[\SensitiveParameter] ?string $apiKey = null): array
+    public function get(string $id, #[\SensitiveParameter] ?string $apiKey = null, ?string $workspaceId = null): array
     {
-        return $this->call($this->fill(ApiPaths::KEY, id: $id), apiKey: $apiKey);
+        return $this->call($this->fill(ApiPaths::KEY, id: $id), query: $this->query(workspaceId: $workspaceId), apiKey: $apiKey);
     }
 
-    public function create(array $body, #[\SensitiveParameter] ?string $apiKey = null): array
+    public function create(array $body, #[\SensitiveParameter] ?string $apiKey = null, ?string $idempotencyKey = null): array
     {
-        return $this->call(ApiPaths::KEYS, 'POST', body: $body, apiKey: $apiKey);
+        return $this->call(
+            ApiPaths::KEYS,
+            'POST',
+            body: $body,
+            idempotent: $idempotencyKey !== null,
+            idempotencyKey: $idempotencyKey,
+            repeatable: $idempotencyKey !== null,
+            apiKey: $apiKey,
+        );
     }
 
-    public function update(string $id, array $patch, #[\SensitiveParameter] ?string $apiKey = null): array
+    public function update(string $id, array $patch, #[\SensitiveParameter] ?string $apiKey = null, ?string $workspaceId = null): array
     {
-        return $this->call($this->fill(ApiPaths::KEY, id: $id), 'PATCH', body: $patch, repeatable: true, apiKey: $apiKey);
+        return $this->call($this->fill(ApiPaths::KEY, id: $id), 'PATCH', query: $this->query(workspaceId: $workspaceId), body: $patch, repeatable: true, apiKey: $apiKey);
     }
 
-    public function delete(string $id, #[\SensitiveParameter] ?string $apiKey = null): array
+    public function delete(string $id, #[\SensitiveParameter] ?string $apiKey = null, ?string $workspaceId = null): array
     {
-        return $this->call($this->fill(ApiPaths::KEY, id: $id), 'DELETE', apiKey: $apiKey);
+        return $this->call($this->fill(ApiPaths::KEY, id: $id), 'DELETE', query: $this->query(workspaceId: $workspaceId), apiKey: $apiKey);
     }
 
-    public function rotate(string $id, #[\SensitiveParameter] ?string $apiKey = null): array
+    public function rotate(string $id, #[\SensitiveParameter] ?string $apiKey = null, ?string $workspaceId = null): array
     {
-        return $this->call($this->fill(ApiPaths::KEY_ROTATE, id: $id), 'POST', apiKey: $apiKey);
+        return $this->call($this->fill(ApiPaths::KEY_ROTATE, id: $id), 'POST', query: $this->query(workspaceId: $workspaceId), apiKey: $apiKey);
     }
 
-    public function revoke(string $id, ?array $body = null, #[\SensitiveParameter] ?string $apiKey = null): array
+    public function revoke(string $id, ?array $body = null, #[\SensitiveParameter] ?string $apiKey = null, ?string $workspaceId = null): array
     {
-        return $this->call($this->fill(ApiPaths::KEY_REVOKE, id: $id), 'POST', body: $this->payload($body), repeatable: true, apiKey: $apiKey);
+        return $this->call($this->fill(ApiPaths::KEY_REVOKE, id: $id), 'POST', query: $this->query(workspaceId: $workspaceId), body: $this->payload($body), repeatable: true, apiKey: $apiKey);
     }
 
     public function listRequests(

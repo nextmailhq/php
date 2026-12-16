@@ -13,9 +13,17 @@ final class Workspaces extends Resource
         return $this->call(ApiPaths::WORKSPACES, apiKey: $apiKey);
     }
 
-    public function create(array $body, #[\SensitiveParameter] ?string $apiKey = null): array
+    public function create(array $body, #[\SensitiveParameter] ?string $apiKey = null, ?string $idempotencyKey = null): array
     {
-        return $this->call(ApiPaths::WORKSPACES, 'POST', body: $body, apiKey: $apiKey);
+        return $this->call(
+            ApiPaths::WORKSPACES,
+            'POST',
+            body: $body,
+            idempotent: $idempotencyKey !== null,
+            idempotencyKey: $idempotencyKey,
+            repeatable: $idempotencyKey !== null,
+            apiKey: $apiKey,
+        );
     }
 
     public function getActive(#[\SensitiveParameter] ?string $apiKey = null): array

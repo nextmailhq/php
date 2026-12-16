@@ -118,7 +118,7 @@ final class Wire
         }
 
         if (\array_key_exists('fileId', $value)) {
-            return ['fileId' => $value['fileId']];
+            return self::withContentId(['fileId' => $value['fileId']], $value);
         }
 
         if (\array_key_exists('url', $value)) {
@@ -130,13 +130,22 @@ final class Wire
                 }
             }
 
-            return $linked;
+            return self::withContentId($linked, $value);
         }
 
         $wire = ['filename' => $value['filename'] ?? null, 'content' => self::content($value['content'] ?? null)];
 
         if (\array_key_exists('contentType', $value)) {
             $wire['contentType'] = $value['contentType'];
+        }
+
+        return self::withContentId($wire, $value);
+    }
+
+    private static function withContentId(array $wire, array $value): array
+    {
+        if (\array_key_exists('contentId', $value)) {
+            $wire['contentId'] = $value['contentId'];
         }
 
         return $wire;

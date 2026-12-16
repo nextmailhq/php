@@ -23,6 +23,7 @@ final class WireShapes
         'headers' => true,
         'input' => true,
         'labelAlerts' => true,
+        'limits' => true,
         'loginBackground' => true,
         'mail' => true,
         'nameParts' => true,

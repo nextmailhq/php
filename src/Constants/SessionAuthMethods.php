@@ -12,9 +12,20 @@ final class SessionAuthMethods
     public const PASSKEY = 'passkey';
     public const EMAIL_LINK = 'email-link';
     public const HANDOFF = 'handoff';
+    public const SOCIAL = 'social';
+    public const SUPPORT = 'support';
 
     public static function values(): array
     {
-        return [self::PASSWORD, self::TOTP, self::BACKUP_CODE, self::PASSKEY, self::EMAIL_LINK, self::HANDOFF];
+        return [
+            self::PASSWORD,
+            self::TOTP,
+            self::BACKUP_CODE,
+            self::PASSKEY,
+            self::EMAIL_LINK,
+            self::HANDOFF,
+            self::SOCIAL,
+            self::SUPPORT,
+        ];
     }
 }

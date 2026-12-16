@@ -51,6 +51,8 @@ final class ApiScopes
     public const CONNECTORS_READ = 'connectors:read';
     public const CONNECTORS_USE = 'connectors:use';
     public const CONNECTORS_WRITE = 'connectors:write';
+    public const PROFILES_READ = 'profiles:read';
+    public const PROFILES_WRITE = 'profiles:write';
     public const BILLING_READ = 'billing:read';
     public const BILLING_WRITE = 'billing:write';
     public const ACCOUNT_READ = 'account:read';
@@ -104,6 +106,8 @@ final class ApiScopes
             self::CONNECTORS_READ,
             self::CONNECTORS_USE,
             self::CONNECTORS_WRITE,
+            self::PROFILES_READ,
+            self::PROFILES_WRITE,
             self::BILLING_READ,
             self::BILLING_WRITE,
             self::ACCOUNT_READ,

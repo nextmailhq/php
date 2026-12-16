@@ -18,9 +18,14 @@ final class Billing extends Resource
         return $this->call(ApiPaths::BILLING_PLANS, apiKey: $apiKey);
     }
 
-    public function getUsage(int|string|null $days = null, #[\SensitiveParameter] ?string $apiKey = null): array
-    {
-        return $this->call(ApiPaths::BILLING_USAGE, query: $this->query(days: $days), apiKey: $apiKey);
+    public function getUsage(
+        int|string|null $days = null,
+        #[\SensitiveParameter]
+        ?string $apiKey = null,
+        string|\DateTimeInterface|null $since = null,
+        string|\DateTimeInterface|null $until = null,
+    ): array {
+        return $this->call(ApiPaths::BILLING_USAGE, query: $this->query(days: $days, since: $this->instant($since), until: $this->instant($until)), apiKey: $apiKey);
     }
 
     public function listAlerts(#[\SensitiveParameter] ?string $apiKey = null): array

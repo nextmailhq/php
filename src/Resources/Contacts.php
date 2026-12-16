@@ -316,6 +316,7 @@ final class Contacts extends Resource
             query: $this->query(filename: $filename),
             raw: $data,
             contentType: Protocol::CONTENT_TYPES['VCARD'],
+            timeout: $this->uploadTimeout(),
             apiKey: $apiKey,
         );
     }

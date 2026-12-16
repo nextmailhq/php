@@ -61,8 +61,11 @@ final class Tools extends Resource
         ?string $interval = null,
         #[\SensitiveParameter]
         ?string $apiKey = null,
+        ?int $storage = null,
+        ?int $received = null,
+        ?int $apiRequests = null,
     ): array {
-        $query = $this->query(sends: $sends, domains: $domains, people: $people, aiActions: $aiActions, interval: $interval);
+        $query = $this->query(sends: $sends, received: $received, domains: $domains, people: $people, aiActions: $aiActions, storage: $storage, apiRequests: $apiRequests, interval: $interval);
 
         return $this->call(ApiPaths::TOOLS_COST, query: $query, apiKey: $apiKey);
     }

@@ -91,9 +91,9 @@ abstract class Resource
         return \is_string($result) ? $result : '';
     }
 
-    protected function bytes(string $path, #[\SensitiveParameter] ?string $apiKey = null): string
+    protected function bytes(string $path, #[\SensitiveParameter] ?string $apiKey = null, int|float|null $timeout = null): string
     {
-        $result = $this->transport->request($path, binary: true, apiKey: $apiKey);
+        $result = $this->transport->request($path, binary: true, apiKey: $apiKey, timeout: $timeout);
 
         return \is_string($result) ? $result : '';
     }

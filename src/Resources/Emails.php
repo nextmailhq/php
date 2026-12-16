@@ -76,6 +76,11 @@ final class Emails extends Resource
         return $this->call(ApiPaths::EMAILS_CHECK, 'POST', body: $body, apiKey: $apiKey);
     }
 
+    public function scan(array $body, #[\SensitiveParameter] ?string $apiKey = null): array
+    {
+        return $this->call(ApiPaths::EMAILS_SCAN, 'POST', body: $body, apiKey: $apiKey);
+    }
+
     public function list(
         string|array|null $status = null,
         ?string $from = null,

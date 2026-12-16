@@ -142,7 +142,7 @@ final class Threads extends Resource
 
     public function getRawMessage(string $id, string $messageId, #[\SensitiveParameter] ?string $apiKey = null): string
     {
-        return $this->bytes($this->fill(ApiPaths::THREAD_MESSAGE_RAW, id: $id, messageId: $messageId), $apiKey);
+        return $this->bytes($this->fill(ApiPaths::THREAD_MESSAGE_RAW, id: $id, messageId: $messageId), $apiKey, $this->uploadTimeout());
     }
 
     public function listAttachments(string $id, string $messageId, #[\SensitiveParameter] ?string $apiKey = null): array

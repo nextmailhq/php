@@ -44,9 +44,9 @@ final class Domains extends Resource
         return $this->call($this->fill(ApiPaths::DOMAIN, id: $id), 'PATCH', body: $patch, repeatable: true, apiKey: $apiKey);
     }
 
-    public function delete(string $id, #[\SensitiveParameter] ?string $apiKey = null): array
+    public function delete(string $id, #[\SensitiveParameter] ?string $apiKey = null, ?string $confirm = null): array
     {
-        return $this->call($this->fill(ApiPaths::DOMAIN, id: $id), 'DELETE', apiKey: $apiKey);
+        return $this->call($this->fill(ApiPaths::DOMAIN, id: $id), 'DELETE', query: $this->query(confirm: $confirm), apiKey: $apiKey);
     }
 
     public function getLogo(string $id, #[\SensitiveParameter] ?string $apiKey = null): array

@@ -26,28 +26,6 @@ final class Account extends Resource
         return $this->call($this->fill(ApiPaths::ACCOUNT_NOTIFICATION_EMAIL, category: $category), 'PUT', body: $wire, repeatable: true, apiKey: $apiKey);
     }
 
-    public function setPushMuted(string $workspaceId, array $body, #[\SensitiveParameter] ?string $apiKey = null): array
-    {
-        $wire = \array_key_exists('muted', $body) ? ['muted' => $body['muted']] : [];
-
-        return $this->call($this->fill(ApiPaths::ACCOUNT_NOTIFICATION_PUSH, workspaceId: $workspaceId), 'PUT', body: $wire, repeatable: true, apiKey: $apiKey);
-    }
-
-    public function listPushDevices(#[\SensitiveParameter] ?string $apiKey = null): array
-    {
-        return $this->fetchList(ApiPaths::ACCOUNT_PUSH_DEVICES, apiKey: $apiKey);
-    }
-
-    public function removePushDevice(string $deviceId, #[\SensitiveParameter] ?string $apiKey = null): array
-    {
-        return $this->call($this->fill(ApiPaths::ACCOUNT_PUSH_DEVICE, deviceId: $deviceId), 'DELETE', apiKey: $apiKey);
-    }
-
-    public function sendTestPush(?array $body = null, #[\SensitiveParameter] ?string $apiKey = null): array
-    {
-        return $this->call(ApiPaths::ACCOUNT_PUSH_DEVICES_TEST, 'POST', body: $this->payload($body), apiKey: $apiKey);
-    }
-
     public function setPhoto(mixed $data, ?string $contentType = null, ?array $crop = null, #[\SensitiveParameter] ?string $apiKey = null): array
     {
         return $this->call(
@@ -182,6 +160,21 @@ final class Account extends Resource
     public function removePasskey(string $passkeyId, #[\SensitiveParameter] ?string $apiKey = null): array
     {
         return $this->call($this->fill(ApiPaths::ACCOUNT_PASSKEY, passkeyId: $passkeyId), 'DELETE', apiKey: $apiKey);
+    }
+
+    public function listSignInMethods(#[\SensitiveParameter] ?string $apiKey = null): array
+    {
+        return $this->call(ApiPaths::ACCOUNT_SIGN_IN_METHODS, apiKey: $apiKey);
+    }
+
+    public function connectSignInMethod(string $provider, #[\SensitiveParameter] ?string $apiKey = null): array
+    {
+        return $this->call($this->fill(ApiPaths::ACCOUNT_SIGN_IN_METHOD_CONNECT, provider: $provider), 'POST', apiKey: $apiKey);
+    }
+
+    public function disconnectSignInMethod(string $provider, #[\SensitiveParameter] ?string $apiKey = null): array
+    {
+        return $this->call($this->fill(ApiPaths::ACCOUNT_SIGN_IN_METHOD, provider: $provider), 'DELETE', apiKey: $apiKey);
     }
 
     public function listInvitations(#[\SensitiveParameter] ?string $apiKey = null): array

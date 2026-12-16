@@ -159,12 +159,19 @@ final class Templates extends Resource
         ?int $offsetMinutes = null,
         #[\SensitiveParameter]
         ?string $apiKey = null,
+        string|\DateTimeInterface|null $since = null,
+        string|\DateTimeInterface|null $until = null,
     ): array {
-        return $this->call(
-            $this->fill(ApiPaths::TEMPLATE_ANALYTICS, id: $idOrSlug),
-            query: $this->query(days: $days, minutes: $minutes, grain: $grain, offsetMinutes: $offsetMinutes),
-            apiKey: $apiKey,
+        $query = $this->query(
+            days: $days,
+            minutes: $minutes,
+            since: $this->instant($since),
+            until: $this->instant($until),
+            grain: $grain,
+            offsetMinutes: $offsetMinutes,
         );
+
+        return $this->call($this->fill(ApiPaths::TEMPLATE_ANALYTICS, id: $idOrSlug), query: $query, apiKey: $apiKey);
     }
 
     public function listSends(
@@ -183,10 +190,14 @@ final class Templates extends Resource
         ?int $offsetMinutes = null,
         #[\SensitiveParameter]
         ?string $apiKey = null,
+        string|\DateTimeInterface|null $since = null,
+        string|\DateTimeInterface|null $until = null,
     ): TemplateSends {
         $query = $this->query(
             days: $days,
             minutes: $minutes,
+            since: $this->instant($since),
+            until: $this->instant($until),
             grain: $grain,
             offsetMinutes: $offsetMinutes,
             page: $page,
@@ -254,11 +265,11 @@ final class Templates extends Resource
 
     public function design(array $body, #[\SensitiveParameter] ?string $apiKey = null): array
     {
-        return $this->call(ApiPaths::TEMPLATES_DESIGN, 'POST', body: $body, apiKey: $apiKey);
+        return $this->call(ApiPaths::TEMPLATES_DESIGN, 'POST', body: $body, timeout: $this->turnTimeout(), apiKey: $apiKey);
     }
 
     public function redesign(string $idOrSlug, array $body, #[\SensitiveParameter] ?string $apiKey = null): array
     {
-        return $this->call($this->fill(ApiPaths::TEMPLATE_REDESIGN, id: $idOrSlug), 'POST', body: $body, apiKey: $apiKey);
+        return $this->call($this->fill(ApiPaths::TEMPLATE_REDESIGN, id: $idOrSlug), 'POST', body: $body, timeout: $this->turnTimeout(), apiKey: $apiKey);
     }
 }

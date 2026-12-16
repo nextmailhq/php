@@ -13,9 +13,26 @@ final class DnsConnections extends Resource
         return $this->call(ApiPaths::DNS_CONNECTIONS, apiKey: $apiKey);
     }
 
-    public function start(#[\SensitiveParameter] ?string $apiKey = null): array
+    public function start(#[\SensitiveParameter] ?string $apiKey = null, ?string $returnUrl = null): array
     {
-        return $this->call(ApiPaths::DNS_CONNECTIONS, 'POST', apiKey: $apiKey);
+        $body = $returnUrl === null ? null : ['returnUrl' => $returnUrl];
+
+        return $this->call(ApiPaths::DNS_CONNECTIONS, 'POST', body: $body, apiKey: $apiKey);
+    }
+
+    public function claim(#[\SensitiveParameter] string $code, #[\SensitiveParameter] ?string $apiKey = null): array
+    {
+        return $this->call(ApiPaths::DNS_CONNECTION_CLAIM, 'POST', body: ['code' => $code], apiKey: $apiKey);
+    }
+
+    public function getReturnOrigins(#[\SensitiveParameter] ?string $apiKey = null): array
+    {
+        return $this->call(ApiPaths::DNS_RETURN_ORIGINS, apiKey: $apiKey);
+    }
+
+    public function setReturnOrigins(array $origins, #[\SensitiveParameter] ?string $apiKey = null): array
+    {
+        return $this->call(ApiPaths::DNS_RETURN_ORIGINS, 'PUT', body: ['origins' => array_values($origins)], repeatable: true, apiKey: $apiKey);
     }
 
     public function get(string $id, #[\SensitiveParameter] ?string $apiKey = null): array

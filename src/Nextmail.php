@@ -41,11 +41,13 @@ use Nextmail\Resources\Keys;
 use Nextmail\Resources\Knowledge;
 use Nextmail\Resources\Labels;
 use Nextmail\Resources\Languages;
+use Nextmail\Resources\Limits;
 use Nextmail\Resources\LiveEvents;
 use Nextmail\Resources\Me;
 use Nextmail\Resources\Members;
 use Nextmail\Resources\Notifications;
 use Nextmail\Resources\OutOfOffice;
+use Nextmail\Resources\Profiles;
 use Nextmail\Resources\ProviderImports;
 use Nextmail\Resources\Roles;
 use Nextmail\Resources\Rules;
@@ -73,7 +75,7 @@ use Nextmail\Resources\Workspaces;
 
 final class Nextmail
 {
-    public const VERSION = '0.1.1';
+    public const VERSION = '0.2.0';
 
     private static ?self $default = null;
 
@@ -167,6 +169,8 @@ final class Nextmail
 
     public readonly Support $support;
 
+    public readonly Limits $limits;
+
     public readonly Tools $tools;
 
     public readonly Senders $senders;
@@ -178,6 +182,8 @@ final class Nextmail
     public readonly DnsConnections $dnsConnections;
 
     public readonly Workspaces $workspaces;
+
+    public readonly Profiles $profiles;
 
     public readonly Account $account;
 
@@ -276,12 +282,14 @@ final class Nextmail
         $this->chats = new Chats($this->raw);
         $this->encryption = new Encryption($this->raw);
         $this->support = new Support($this->raw);
+        $this->limits = new Limits($this->raw);
         $this->tools = new Tools($this->raw);
         $this->senders = new Senders($this->raw);
         $this->analytics = new Analytics($this->raw);
         $this->subscriptions = new Subscriptions($this->raw);
         $this->dnsConnections = new DnsConnections($this->raw);
         $this->workspaces = new Workspaces($this->raw);
+        $this->profiles = new Profiles($this->raw);
         $this->account = new Account($this->raw);
         $this->notifications = new Notifications($this->raw);
         $this->signatures = new Signatures($this->raw);

@@ -34,6 +34,8 @@ final class Analytics extends Resource
         ?string $tag = null,
         #[\SensitiveParameter]
         ?string $apiKey = null,
+        string|array|null $tags = null,
+        ?string $timeZone = null,
     ): array {
         $query = $this->query(
             days: $days,
@@ -45,6 +47,8 @@ final class Analytics extends Resource
             until: $this->instant($until),
             recipient: $recipient,
             tag: $tag,
+            tags: $this->joined($tags),
+            timeZone: $timeZone,
         );
 
         return $this->call(ApiPaths::ANALYTICS_SENDING, query: $query, apiKey: $apiKey);
